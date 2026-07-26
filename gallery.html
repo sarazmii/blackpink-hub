@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — BLACKPINK HUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .gallery-grid .g-item{ position:relative; }
+  .gallery-grid .g-item:nth-child(3n+2){ margin-top:40px; }
+  .gallery-grid .g-item .tag{
+    position:absolute; bottom:14px; left:14px;
+    font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--noir); background:rgba(255,255,255,0.85);
+    padding:5px 10px;
+  }
+  .filter-bar{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+    margin-bottom:50px;
+  }
+  .filter-bar button{
+    font-family:var(--sans); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+    background:none; border:1px solid var(--line); padding:9px 18px; cursor:pointer;
+    transition:all .3s ease;
+  }
+  .filter-bar button.active, .filter-bar button:hover{
+    border-color:var(--noir); background:var(--noir); color:var(--white);
+  }
+  @media (max-width:720px){
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid .g-item:nth-child(3n+2){ margin-top:0; }
+  }  .g-item{ cursor:pointer; }
+  .g-item .frame{ transition:opacity .3s ease; }
+  .g-item:hover .frame{ opacity:0.85; }
+  .g-item .view-hint{
+    position:absolute; top:14px; right:14px;
+    width:30px; height:30px; border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transform:scale(0.85);
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .g-item:hover .view-hint{ opacity:1; transform:scale(1); }
+  .g-item .view-hint svg{ width:13px; height:13px; stroke:var(--noir); }
+
+  .g-item .fav-btn{
+    position:absolute; top:14px; left:14px;
+    width:30px; height:30px; border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; z-index:2;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .g-item .fav-btn:hover{ transform:scale(1.08); }
+  .g-item .fav-btn svg{ width:14px; height:14px; stroke:var(--rose-deep); fill:none; transition:fill .2s ease; }
+  .g-item .fav-btn.active svg{ fill:var(--rose-deep); }
+
+  .lb-content .fav-btn-lb{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--noir); padding:10px 18px; margin-top:22px;
+    font-family:var(--sans); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    cursor:pointer; background:none; transition:background .3s ease, color .3s ease; width:fit-content;
+  }
+  .lb-content .fav-btn-lb:hover{ background:var(--noir); color:var(--white); }
+  .lb-content .fav-btn-lb svg{ width:13px; height:13px; }
+  .lb-content .fav-btn-lb.active{ background:var(--rose-deep); border-color:var(--rose-deep); color:var(--white); }
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(17,17,17,0.92);
+    display:flex; align-items:center; justify-content:center;
+    padding:40px 24px;
+    opacity:0; pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .lightbox.open{ opacity:1; pointer-events:auto; }
+  .lb-inner{
+    width:100%; max-width:920px;
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    background:var(--paper);
+    transform:translateY(14px);
+    transition:transform .35s ease;
+  }
+  .lightbox.open .lb-inner{ transform:translateY(0); }
+  .lb-image{ aspect-ratio:3/4; }
+  .lb-image .initial{ font-size:5rem; }
+  .lb-content{ padding:46px 40px; display:flex; flex-direction:column; justify-content:center; }
+  .lb-content .eyebrow{ margin-bottom:14px; }
+  .lb-content h3{ font-size:1.9rem; margin-bottom:14px; }
+  .lb-content p{ color:var(--grey); font-size:0.92rem; line-height:1.7; }
+  .lb-close{
+    position:absolute; top:24px; right:28px;
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:background .3s ease;
+  }
+  .lb-close:hover{ background:rgba(255,255,255,0.24); }
+  .lb-close svg{ width:15px; height:15px; stroke:var(--white); }
+  .lb-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:background .3s ease;
+  }
+  .lb-nav:hover{ background:rgba(255,255,255,0.24); }
+  .lb-nav svg{ width:16px; height:16px; stroke:var(--white); }
+  .lb-prev{ left:20px; }
+  .lb-next{ right:20px; }
+  @media (max-width:720px){
+    .lb-inner{ grid-template-columns:1fr; max-height:88vh; overflow-y:auto; }
+    .lb-content{ padding:30px 26px; }
+    .lb-nav{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">BLACKPINK <span class="dot">HUB</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="discography.html">Discography</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="magazine.html">Magazine</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="signin-mobile-link"><a href="signin.html">Sign In</a></li>
+    </ul>
+    <div style="display:flex;align-items:center; gap:16px;">
+      <a href="signin.html" class="btn-line nav-signin" style="font-size:0.72rem;">Sign In</a>
+      <div class="nav-search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="1.5"/><line x1="21" y1="21" x2="16.6" y2="16.6" stroke-width="1.5"/></svg>
+      </div>
+      <div class="nav-toggle"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<section style="padding:80px 0 40px; text-align:center;">
+  <div class="wrap">
+    <span class="eyebrow reveal">Visual Archive</span>
+    <h1 class="serif reveal" style="font-size:clamp(2.2rem,5vw,3.4rem); font-weight:500; margin-top:14px;">Gallery</h1>
+    <p class="reveal" style="color:var(--grey); max-width:480px; margin:16px auto 0;">Stage moments, editorial shoots and behind-the-scenes frames.</p>
+  </div>
+</section>
+
+<section style="padding-top:20px;">
+  <div class="wrap">
+
+    <div class="filter-bar reveal">
+      <button class="active">All</button>
+      <button>Stage</button>
+      <button>Editorial</button>
+      <button>Behind the Scenes</button>
+      <button>Fashion</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="g-item reveal" data-index="0" data-member="Jisoo" data-cat="Stage" data-init="J" data-title="Jisoo — Encore Stage" data-desc="A memorable stage moment, showcasing Jisoo's elegance and connection with audience.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Jisoo — Encore Stage" DI SINI (3:4) -->
+          <img src="img/jisoo6.png" alt="Jisoo — Encore Stage">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Stage</span>
+      </div>
+      <div class="g-item reveal" data-index="1" data-member="Rosé" data-cat="Editorial" data-init="R" data-title="Rosé — Vogue Editorial" data-desc="Featured in a high-fashion editorial, showcasing Rosé’s signature elegance and timeless style.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Rosé — Editorial Sitting" DI SINI (3:4) -->
+          <img src="img/rose5.jpg" alt="Rosé — Vogue Editorial">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Editorial</span>
+      </div>
+      <div class="g-item reveal" data-index="2" data-member="Lisa" data-cat="Fashion" data-init="L" data-title="Lisa — Runway Moment" data-desc="A standout runway appearance, showcasing Lisa’s confidence, elegance, and signature fashion presence.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Lisa — Runway Moment" DI SINI (3:4) -->
+          <img src="img/lisa4.png" alt="Lisa — Runway Moment">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Fashion</span>
+      </div>
+      <div class="g-item reveal" data-index="3" data-member="Jennie" data-cat="Behind the Scenes" data-init="J" data-title="Jennie — Studio Session" data-desc="Captured during a studio session, offering a glimpse into Jennie’s creative process behind the music.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Jennie — Studio Session" DI SINI (3:4) -->
+          <img src="img/jennie6.jpg" alt="Jennie — Studio Session">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Behind the Scenes</span>
+      </div>
+      <div class="g-item reveal" data-index="4" data-member="Group" data-cat="Stage" data-init="BP" data-title="All Four — Opening Number" data-desc="The group takes the stage with a powerful opening performance, setting the tone for an unforgettable world tour.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "All Four — Opening Number" DI SINI (3:4) -->
+          <img src="img/concert4.jpg" alt="All Four — Opening Number">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Stage</span>
+      </div>
+      <div class="g-item reveal" data-index="5" data-member="Jisoo" data-cat="Editorial" data-init="J" data-title="Jisoo — Cover Story" data-desc="A refined portrait from an exclusive editorial photoshoot.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Jisoo — Cover Story" DI SINI (3:4) -->
+          <img src="img/jisoo7.jpg" alt="Jisoo — Cover Story">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Editorial</span>
+      </div>
+      <div class="g-item reveal" data-index="6" data-member="Rosé" data-cat="Fashion" data-init="R" data-title="Rosé — Front Row" data-desc="A fashion week look, styled in the brand's signature silhouette.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Rosé — Front Row" DI SINI (3:4) -->
+          <img src="img/rose12.jpg" alt="Rosé — Front Row">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Fashion</span>
+      </div>
+      <div class="g-item reveal" data-index="7" data-member="Lisa" data-cat="Stage" data-init="L" data-title="Lisa — Solo Break" data-desc="Mid-choreography during a solo performance segment.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Lisa — Solo Break" DI SINI (3:4) -->
+          <img src="img/lisa5.jpg" alt="Lisa — Solo Break">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Stage</span>
+      </div>
+      <div class="g-item reveal" data-index="8" data-member="Jennie" data-cat="Editorial" data-init="J" data-title="Jennie — Magazine Feature" data-desc="A striking editorial portrait from a Vogue fashion feature.">
+        <div class="frame" style="aspect-ratio:3/4;">
+          <!-- ▼ PASTE GAMBAR "Jennie — Magazine Feature" DI SINI (3:4) -->
+          <img src="img/jennie8.jpg" alt="Jennie — Magazine Feature">
+          <div class="initial" style="font-size:2rem;"></div></div>
+        <div class="view-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <span class="tag">Editorial</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-close" id="lbClose"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></div>
+  <div class="lb-nav lb-prev" id="lbPrev"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><polyline points="15 18 9 12 15 6"/></svg></div>
+  <div class="lb-nav lb-next" id="lbNext"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><polyline points="9 18 15 12 9 6"/></svg></div>
+  <div class="lb-inner">
+    <div class="frame lb-image" id="lbImage"><div class="corner tl"></div><div class="corner br"></div><div class="initial" id="lbInitial">J</div><img id="lbImgTag" style="display:none;" alt=""></div>
+    <div class="lb-content">
+      <span class="eyebrow" id="lbCat">Stage</span>
+      <h3 class="serif" id="lbTitle">Title</h3>
+      <p id="lbDesc">Description</p>
+      <p style="margin-top:18px; font-size:0.78rem; color:var(--rose-deep); letter-spacing:0.08em; text-transform:uppercase;" id="lbMember">Member</p>
+      <button class="fav-btn-lb" id="lbFavBtn">
+        <svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+        <span class="fav-lb-label">Save to Favourites</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;">BLACKPINK <span class="dot">HUB</span></div>
+        <p style="color:var(--grey); font-size:0.88rem; max-width:280px;">A fan-curated digital magazine exploring the members, music and moments of BLACKPINK.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="discography.html">Discography</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="magazine.html">Magazine</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hub</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/YOUR_CHANNEL" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://open.spotify.com/artist/41MozSoPIsD1dJM0CLPjZF" target="_blank" rel="noopener">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="hairline" style="margin-bottom:28px;">
+    <div class="footer-bottom">
+      <span>© 2026 BLACKPINK HUB — Fan-made project, not affiliated with YG Entertainment.</span>
+      <span>Explore the World of BLACKPINK</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="search-data.js"></script>
+<script src="script.js"></script>
+<script>
+  document.querySelectorAll('.filter-bar button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-bar button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.textContent.trim();
+      document.querySelectorAll('.g-item').forEach(item=>{
+        item.style.display = (cat === 'All' || item.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  // Lightbox
+  const items = Array.from(document.querySelectorAll('.g-item'));
+  const lightbox = document.getElementById('lightbox');
+  let currentIndex = 0;
+
+  // ---- Favourites: heart icon on every card ----
+  const heartIcon = (filled) => `<svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>`;
+
+  function itemMeta(item){
+    return {
+      title: item.dataset.title,
+      member: item.dataset.member,
+      cat: item.dataset.cat,
+      init: item.dataset.init,
+      type: 'gallery'
+    };
+  }
+
+  items.forEach((item) => {
+    const btn = document.createElement('div');
+    btn.className = 'fav-btn';
+    btn.innerHTML = heartIcon();
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const id = 'gallery-' + item.dataset.index;
+      const isFav = await bpToggleFavourite(id, itemMeta(item));
+      if (isFav === null) return; // redirected to sign in
+      btn.classList.toggle('active', isFav);
+      syncLightboxFav(item, isFav);
+    });
+    item.appendChild(btn);
+  });
+
+  async function refreshFavIcons(){
+    if (!window.bpCurrentUser) {
+      document.querySelectorAll('.fav-btn').forEach(b => b.classList.remove('active'));
+      return;
+    }
+    const favs = await bpGetAllFavourites();
+    const favIds = new Set(favs.map(f => f.id));
+    items.forEach((item, i) => {
+      const el = item.querySelector('.fav-btn');
+      if (el) el.classList.toggle('active', favIds.has('gallery-' + i));
+    });
+  }
+  document.addEventListener('bp-auth-changed', refreshFavIcons);
+  refreshFavIcons();
+
+  function syncLightboxFav(item, isFav){
+    const lbBtn = document.getElementById('lbFavBtn');
+    if (lbBtn && items[currentIndex] === item) lbBtn.classList.toggle('active', isFav);
+  }
+
+  function openLightbox(i){
+    currentIndex = i;
+    const item = items[currentIndex];
+    document.getElementById('lbInitial').textContent = item.dataset.init;
+    document.getElementById('lbCat').textContent = item.dataset.cat;
+    document.getElementById('lbTitle').textContent = item.dataset.title;
+    document.getElementById('lbDesc').textContent = item.dataset.desc;
+    document.getElementById('lbMember').textContent = 'Featuring ' + item.dataset.member;
+
+    // Lightbox image reuses the same photo as the grid thumbnail
+    const lbImgTag = document.getElementById('lbImgTag');
+    const lbInitial = document.getElementById('lbInitial');
+    const thumbImg = item.querySelector('.frame img');
+    if (thumbImg) {
+      lbImgTag.src = thumbImg.src;
+      lbImgTag.alt = item.dataset.title;
+      lbImgTag.style.display = '';
+      lbInitial.style.display = 'none';
+    } else {
+      lbImgTag.style.display = 'none';
+      lbInitial.style.display = '';
+    }
+
+    const isActive = item.querySelector('.fav-btn')?.classList.contains('active');
+    document.getElementById('lbFavBtn').classList.toggle('active', !!isActive);
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function showNext(){ openLightbox((currentIndex + 1) % items.length); }
+  function showPrev(){ openLightbox((currentIndex - 1 + items.length) % items.length); }
+
+  items.forEach((item, i)=>{
+    item.addEventListener('click', ()=> openLightbox(i));
+  });
+  document.getElementById('lbFavBtn').addEventListener('click', async () => {
+    const item = items[currentIndex];
+    const id = 'gallery-' + item.dataset.index;
+    const isFav = await bpToggleFavourite(id, itemMeta(item));
+    if (isFav === null) return;
+    document.getElementById('lbFavBtn').classList.toggle('active', isFav);
+    const cardBtn = item.querySelector('.fav-btn');
+    if (cardBtn) cardBtn.classList.toggle('active', isFav);
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbNext').addEventListener('click', showNext);
+  document.getElementById('lbPrev').addEventListener('click', showPrev);
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') showNext();
+    if(e.key === 'ArrowLeft') showPrev();
+  });
+</script>
+</body>
+</html>

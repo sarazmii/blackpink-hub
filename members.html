@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Members — BLACKPINK HUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .member-block{ padding:90px 0; }
+  .member-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center; }
+  .member-grid.rev{ direction:rtl; }
+  .member-grid.rev > *{ direction:ltr; }
+  .stat-row{ display:flex; gap:36px; margin:26px 0 30px; flex-wrap:wrap; }
+  .stat-row div span{ display:block; }
+  .stat-row .num{ font-family:var(--serif); font-size:1.5rem; color:var(--rose-deep); }
+  .stat-row .lbl{ font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--grey); margin-top:4px; }
+  .member-fav-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--noir); padding:11px 20px; margin-top:26px;
+    font-family:var(--sans); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    cursor:pointer; background:none; transition:background .3s ease, color .3s ease;
+  }
+  .member-fav-btn:hover{ background:var(--noir); color:var(--white); }
+  .member-fav-btn svg{ width:13px; height:13px; stroke-width:1.6; fill:none; }
+  .member-fav-btn.active{ background:var(--rose-deep); border-color:var(--rose-deep); color:var(--white); }
+  .member-fav-btn.active svg{ fill:currentColor; }
+  @media (max-width:820px){
+    .member-grid, .member-grid.rev{ grid-template-columns:1fr; direction:ltr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">BLACKPINK <span class="dot">HUB</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="members.html" class="active">Members</a></li>
+      <li><a href="discography.html">Discography</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="magazine.html">Magazine</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="signin-mobile-link"><a href="signin.html">Sign In</a></li>
+    </ul>
+    <div style="display:flex;align-items:center; gap:16px;">
+      <a href="signin.html" class="btn-line nav-signin" style="font-size:0.72rem;">Sign In</a>
+      <div class="nav-search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="1.5"/><line x1="21" y1="21" x2="16.6" y2="16.6" stroke-width="1.5"/></svg>
+      </div>
+      <div class="nav-toggle"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<section style="padding:80px 0 40px; text-align:center;">
+  <div class="wrap">
+    <span class="eyebrow reveal">The Lineup</span>
+    <h1 class="serif reveal" style="font-size:clamp(2.2rem,5vw,3.4rem); font-weight:500; margin-top:14px;">The Members</h1>
+    <p class="reveal" style="color:var(--grey); max-width:480px; margin:16px auto 0;">Four distinct voices who came together in 2016 to form one of the world's most influential groups.</p>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- JISOO -->
+<section class="member-block" id="jisoo">
+  <div class="wrap member-grid">
+    <div class="reveal">
+      <div class="frame" style="aspect-ratio:4/5;"><div class="corner tl"></div><div class="corner br"></div>
+      <!-- ▼ PASTE GAMBAR JISOO DI SINI (4:5, potret) -->
+      <img src="img/jisoo2.jpg" alt="Jisoo">
+      <div class="initial" style="font-size:7rem;"></div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Member 01</span>
+      <h2 class="serif" style="font-size:2.6rem; font-weight:500; margin:12px 0 6px;">Jisoo</h2>
+      <p style="color:var(--rose-deep); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">Vocalist · Visual · Actress</p>
+      <div class="stat-row">
+        <div><span class="num">Jan 3</span><span class="lbl">Birthday</span></div>
+        <div><span class="num">Seoul</span><span class="lbl">Hometown</span></div>
+        <div><span class="num">Eldest</span><span class="lbl">Birth Order</span></div>
+      </div>
+      <p style="color:var(--noir-soft); line-height:1.75; max-width:460px;">
+        The eldest member of BLACKPINK, known for her warm, clear vocal tone and calm, grounding presence within the group. Beyond music, she has built a parallel career in acting and fronts her own solo ventures, balancing group promotions with independent projects.
+      </p>
+      <button class="member-fav-btn" data-id="member-jisoo" data-name="Jisoo">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+        <span class="fav-label">Add to Favourites</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- JENNIE -->
+<section class="member-block" id="jennie">
+  <div class="wrap member-grid rev">
+    <div class="reveal">
+      <div class="frame" style="aspect-ratio:4/5;"><div class="corner tl"></div><div class="corner br"></div>
+      <!-- ▼ PASTE GAMBAR JENNIE DI SINI (4:5, potret) -->
+      <img src="img/jennie5.jpg" alt="Jennie">
+      <div class="initial" style="font-size:7rem;"></div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Member 02</span>
+      <h2 class="serif" style="font-size:2.6rem; font-weight:500; margin:12px 0 6px;">Jennie</h2>
+      <p style="color:var(--rose-deep); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">Main Rapper · Vocalist</p>
+      <div class="stat-row">
+        <div><span class="num">Jan 16</span><span class="lbl">Birthday</span></div>
+        <div><span class="num">Seoul</span><span class="lbl">Hometown</span></div>
+        <div><span class="num">2nd</span><span class="lbl">Birth Order</span></div>
+      </div>
+      <p style="color:var(--noir-soft); line-height:1.75; max-width:460px;">
+        Recognised for her sharp rap delivery and distinct fashion sensibility, often described as a trendsetter within the global fashion scene. Her solo work sits alongside her group activities and has become a defining part of her artistic identity.
+      </p>
+      <button class="member-fav-btn" data-id="member-jennie" data-name="Jennie">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+        <span class="fav-label">Add to Favourites</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ROSE -->
+<section class="member-block" id="rose">
+  <div class="wrap member-grid">
+    <div class="reveal">
+      <div class="frame" style="aspect-ratio:4/5;"><div class="corner tl"></div><div class="corner br"></div>
+      <!-- ▼ PASTE GAMBAR ROSÉ DI SINI (4:5, potret) -->
+      <img src="img/rose2.jpg" alt="Rosé">
+      <div class="initial" style="font-size:7rem;"></div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Member 03</span>
+      <h2 class="serif" style="font-size:2.6rem; font-weight:500; margin:12px 0 6px;">Rosé</h2>
+      <p style="color:var(--rose-deep); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">Main Vocalist · Guitarist</p>
+      <div class="stat-row">
+        <div><span class="num">Feb 11</span><span class="lbl">Birthday</span></div>
+        <div><span class="num">Melbourne</span><span class="lbl">Hometown</span></div>
+        <div><span class="num">3rd</span><span class="lbl">Birth Order</span></div>
+      </div>
+      <p style="color:var(--noir-soft); line-height:1.75; max-width:460px;">
+        Born in New Zealand and raised in Australia, she is the group's main vocalist, known for her emotive tone and guitar-playing. Her solo releases have topped charts internationally, extending the group's reach into new audiences.
+      </p>
+      <button class="member-fav-btn" data-id="member-rose" data-name="Rosé">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+        <span class="fav-label">Add to Favourites</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- LISA -->
+<section class="member-block" id="lisa">
+  <div class="wrap member-grid rev">
+    <div class="reveal">
+      <div class="frame" style="aspect-ratio:4/5;"><div class="corner tl"></div><div class="corner br"></div>
+      <!-- ▼ PASTE GAMBAR LISA DI SINI (4:5, potret) -->
+      <img src="img/lisa3.jpg" alt="Lisa">
+      <div class="initial" style="font-size:7rem;"></div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Member 04</span>
+      <h2 class="serif" style="font-size:2.6rem; font-weight:500; margin:12px 0 6px;">Lisa</h2>
+      <p style="color:var(--rose-deep); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;">Main Dancer · Rapper</p>
+      <div class="stat-row">
+        <div><span class="num">Mar 27</span><span class="lbl">Birthday</span></div>
+        <div><span class="num">Bangkok</span><span class="lbl">Hometown</span></div>
+        <div><span class="num">Youngest</span><span class="lbl">Birth Order</span></div>
+      </div>
+      <p style="color:var(--noir-soft); line-height:1.75; max-width:460px;">
+        The group's youngest member and main dancer, celebrated for her precise choreography and stage presence. Originally from Thailand, she trained for years before debut and has since built one of the most recognised solo profiles among her peers.
+      </p>
+      <button class="member-fav-btn" data-id="member-lisa" data-name="Lisa">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+        <span class="fav-label">Add to Favourites</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;">BLACKPINK <span class="dot">HUB</span></div>
+        <p style="color:var(--grey); font-size:0.88rem; max-width:280px;">A fan-curated digital magazine exploring the members, music and moments of BLACKPINK.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="discography.html">Discography</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="magazine.html">Magazine</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hub</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+ <li><a href="https://www.instagram.com/blackpinkofficial" target="_blank" rel="noopener">Instagram</a></li>
+<li><a href="https://www.youtube.com/@BLACKPINK" target="_blank" rel="noopener">YouTube</a></li>
+<li><a href="https://open.spotify.com/artist/41MozSoPIsD1dJM0CLPjZF" target="_blank" rel="noopener">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="hairline" style="margin-bottom:28px;">
+    <div class="footer-bottom">
+      <span>© 2026 BLACKPINK HUB — Fan-made project, not affiliated with YG Entertainment.</span>
+      <span>Explore the World of BLACKPINK</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="search-data.js"></script>
+<script src="script.js"></script>
+<script>
+  const memberBtns = Array.from(document.querySelectorAll('.member-fav-btn'));
+
+  memberBtns.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      const isFav = await bpToggleFavourite(id, { title: btn.dataset.name, type: 'member' });
+      if (isFav === null) return; // redirected to sign in
+      btn.classList.toggle('active', isFav);
+      btn.querySelector('.fav-label').textContent = isFav ? 'Added to Favourites' : 'Add to Favourites';
+    });
+  });
+
+  async function refreshMemberFavs(){
+    if (!window.bpCurrentUser) {
+      memberBtns.forEach(b => {
+        b.classList.remove('active');
+        b.querySelector('.fav-label').textContent = 'Add to Favourites';
+      });
+      return;
+    }
+    const favs = await bpGetAllFavourites();
+    const favIds = new Set(favs.map(f => f.id));
+    memberBtns.forEach(b => {
+      const active = favIds.has(b.dataset.id);
+      b.classList.toggle('active', active);
+      b.querySelector('.fav-label').textContent = active ? 'Added to Favourites' : 'Add to Favourites';
+    });
+  }
+  document.addEventListener('bp-auth-changed', refreshMemberFavs);
+  refreshMemberFavs();
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — BLACKPINK HUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .auth-wrap{
+    min-height:calc(100vh - 78px);
+    display:flex; align-items:center; justify-content:center;
+    padding:60px 24px;
+  }
+  .auth-card{
+    width:100%; max-width:400px;
+  }
+  .auth-toggle{
+    display:flex; border:1px solid var(--noir); margin-bottom:40px;
+  }
+  .auth-toggle button{
+    flex:1; padding:13px; font-family:var(--sans); font-size:0.78rem;
+    letter-spacing:0.12em; text-transform:uppercase; background:none; border:none; cursor:pointer;
+    transition:background .3s ease, color .3s ease;
+  }
+  .auth-toggle button.active{ background:var(--noir); color:var(--white); }
+
+  .field{ margin-bottom:20px; }
+  .field label{
+    display:block; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--grey); margin-bottom:8px;
+  }
+  .field input{
+    width:100%; border:none; border-bottom:1px solid var(--noir);
+    background:none; padding:10px 2px; font-family:var(--sans); font-size:0.95rem;
+    outline:none;
+  }
+  .field input:focus{ border-color:var(--rose-deep); }
+
+  .auth-submit{
+    width:100%; margin-top:10px; padding:15px; background:var(--noir); color:var(--white);
+    border:none; font-family:var(--sans); font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    cursor:pointer; transition:background .3s ease;
+  }
+  .auth-submit:hover{ background:var(--rose-deep); }
+
+  .divider-text{
+    display:flex; align-items:center; gap:14px; margin:30px 0; color:var(--grey); font-size:0.72rem;
+    letter-spacing:0.1em; text-transform:uppercase;
+  }
+  .divider-text::before, .divider-text::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+  .social-row{ display:flex; gap:12px; }
+  .social-btn{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:10px;
+    border:1px solid var(--line); padding:12px; cursor:pointer; background:none;
+    font-family:var(--sans); font-size:0.8rem; transition:border-color .3s ease;
+  }
+  .social-btn:hover{ border-color:var(--noir); }
+  .social-btn svg{ width:16px; height:16px; }
+
+  .fine-print{
+    text-align:center; margin-top:26px; font-size:0.82rem; color:var(--grey);
+  }
+  .fine-print a{ color:var(--noir); border-bottom:1px solid var(--noir); }
+
+  .signin-only, .signup-only{ display:none; }
+  .mode-signin .signin-only{ display:block; }
+  .mode-signup .signup-only{ display:block; }
+</style>
+</head>
+<body class="mode-signin" id="authBody">
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">BLACKPINK <span class="dot">HUB</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="discography.html">Discography</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="magazine.html">Magazine</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center; gap:16px;">
+      <a href="signin.html" class="btn-line" style="font-size:0.72rem;">Sign In</a>
+      <div class="nav-toggle"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<div class="auth-wrap">
+  <div class="auth-card reveal">
+
+    <div style="text-align:center; margin-bottom:36px;">
+      <span class="eyebrow">Welcome</span>
+      <h1 class="serif" style="font-size:2rem; font-weight:500; margin-top:10px;">
+        <span class="signin-only">Sign In</span>
+        <span class="signup-only">Create Account</span>
+      </h1>
+      <p style="color:var(--grey); font-size:0.9rem; margin-top:10px;">
+        <span class="signin-only">Sign in to save members, albums and gallery favourites.</span>
+        <span class="signup-only">Join the Hub to save your favourites and get updates.</span>
+      </p>
+    </div>
+
+    <div class="auth-toggle">
+      <button type="button" class="active" data-mode="signin">Sign In</button>
+      <button type="button" data-mode="signup">Create Account</button>
+    </div>
+
+    <div id="authError" style="display:none; background:#fdecef; border:1px solid var(--rose-deep); color:var(--rose-deep); font-size:0.82rem; padding:12px 14px; margin-bottom:20px;"></div>
+
+    <form id="authForm">
+      <div class="field signup-only">
+        <label for="name">Full Name</label>
+        <input id="name" type="text" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="auth-submit" id="authSubmitBtn">
+        <span class="signin-only">Sign In</span>
+        <span class="signup-only">Create Account</span>
+      </button>
+    </form>
+
+    <div class="divider-text">or continue with</div>
+
+    <div class="social-row">
+      <button class="social-btn" id="googleBtn">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4c-7.6 0-14.1 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.4-2.1 14.1-5.6l-6.5-5.5C29.6 34.5 26.9 35.5 24 35.5c-5.2 0-9.6-3.3-11.2-7.9l-6.6 5.1C9.8 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4 5.6l6.5 5.5C41.5 36 44 30.5 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+        Google
+      </button>
+      <button class="social-btn" id="appleBtn" title="Apple Sign-In needs an Apple Developer account to configure — not wired up yet">
+        <svg viewBox="0 0 24 24" fill="var(--noir)"><path d="M16.365 1.43c0 1.14-.462 2.222-1.213 3.032-.834.887-2.184 1.567-3.264 1.483-.15-1.09.44-2.24 1.213-3.032.87-.897 2.303-1.567 3.264-1.483zM20.6 17.15c-.53 1.22-.78 1.77-1.46 2.85-.95 1.5-2.29 3.37-3.95 3.39-1.48.02-1.86-.96-3.86-.95-2 .01-2.42.97-3.9.95-1.66-.02-2.93-1.71-3.88-3.2-2.67-4.19-2.95-9.1-1.3-11.72 1.17-1.86 3.02-2.95 4.75-2.95 1.76 0 2.87 1 4.33 1 1.42 0 2.28-1 4.33-1 1.55 0 3.19.85 4.35 2.32-3.82 2.09-3.2 7.55.55 9.31z"/></svg>
+        Apple
+      </button>
+    </div>
+
+    <p class="fine-print signin-only">
+      New here? <a href="#" onclick="setMode('signup'); return false;">Create an account</a>
+    </p>
+    <p class="fine-print signup-only">
+      Already a member? <a href="#" onclick="setMode('signin'); return false;">Sign in</a>
+    </p>
+
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script>
+  function setMode(mode){
+    document.getElementById('authBody').className = 'mode-' + mode;
+    document.querySelectorAll('.auth-toggle button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+    hideError();
+  }
+  document.querySelectorAll('.auth-toggle button').forEach(btn=>{
+    btn.addEventListener('click', ()=> setMode(btn.dataset.mode));
+  });
+
+  const errorBox = document.getElementById('authError');
+  function showError(msg){
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+  }
+  function hideError(){
+    errorBox.style.display = 'none';
+  }
+
+  function currentMode(){
+    return document.getElementById('authBody').className.replace('mode-', '');
+  }
+
+  // If already signed in, redirect straight to home
+  auth.onAuthStateChanged((user) => {
+    if (user && !window.__justSignedOut) {
+      location.href = 'index.html';
+    }
+  });
+
+  document.getElementById('authForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideError();
+    const submitBtn = document.getElementById('authSubmitBtn');
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    submitBtn.disabled = true;
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = 'Please wait…';
+
+    try {
+      if (currentMode() === 'signup') {
+        await bpSignUp(name, email, password);
+      } else {
+        await bpSignIn(email, password);
+      }
+      location.href = 'index.html';
+    } catch (err) {
+      showError(bpAuthErrorMessage(err));
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+    }
+  });
+
+  document.getElementById('googleBtn').addEventListener('click', async () => {
+    hideError();
+    try {
+      await bpGoogleSignIn();
+      location.href = 'index.html';
+    } catch (err) {
+      showError(bpAuthErrorMessage(err));
+    }
+  });
+
+  document.getElementById('appleBtn').addEventListener('click', () => {
+    showError('Apple Sign-In isn\'t connected yet — it needs an Apple Developer account to configure.');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discography — BLACKPINK HUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .album{
+    border-bottom:1px solid var(--line);
+  }
+  .album summary{
+    list-style:none;
+    cursor:pointer;
+    display:grid;
+    grid-template-columns:70px 90px 1fr auto auto 22px;
+    align-items:center;
+    gap:26px;
+    padding:24px 0;
+  }
+  .album summary::-webkit-details-marker{ display:none; }
+  .album .rank{ font-family:var(--serif); font-size:1.6rem; color:var(--rose-deep); }
+  .album .thumb{ width:90px; height:90px; }
+  .album .title{ font-family:var(--serif); font-size:1.3rem; }
+  .album .type{ font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey); margin-top:4px; }
+  .album .year{ font-size:0.85rem; color:var(--grey); text-align:right; }
+  .album .chev{ width:22px; height:22px; display:flex; align-items:center; justify-content:center; transition:transform .3s ease; }
+  .album[open] .chev{ transform:rotate(45deg); }
+  .album .chev svg{ width:14px; height:14px; stroke:var(--noir); }
+
+  .tracklist{ padding:0 0 34px 186px; }
+  .tracklist .track{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 0; border-top:1px solid var(--line);
+    gap:16px; flex-wrap:wrap;
+  }
+  .tracklist .track .tname{ font-size:0.95rem; }
+  .tracklist .track .tname .lead{ color:var(--rose-deep); font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:3px; }
+  .yt-link{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    border:1px solid var(--noir); padding:8px 14px;
+    transition:background .3s ease, color .3s ease;
+    white-space:nowrap;
+  }
+  .yt-link:hover{ background:var(--noir); color:var(--white); }
+  .yt-link svg{ width:13px; height:13px; }
+
+  @media (max-width:720px){
+    .album summary{ grid-template-columns:40px 60px 1fr 22px; }
+    .album .year{ display:none; }
+    .tracklist{ padding-left:0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">BLACKPINK <span class="dot">HUB</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="discography.html" class="active">Discography</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="magazine.html">Magazine</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="signin-mobile-link"><a href="signin.html">Sign In</a></li>
+    </ul>
+    <div style="display:flex;align-items:center; gap:16px;">
+      <a href="signin.html" class="btn-line nav-signin" style="font-size:0.72rem;">Sign In</a>
+      <div class="nav-search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="1.5"/><line x1="21" y1="21" x2="16.6" y2="16.6" stroke-width="1.5"/></svg>
+      </div>
+      <div class="nav-toggle"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<section style="padding:80px 0 40px; text-align:center;">
+  <div class="wrap">
+    <span class="eyebrow reveal">The Catalogue</span>
+    <h1 class="serif reveal" style="font-size:clamp(2.2rem,5vw,3.4rem); font-weight:500; margin-top:14px;">Discography</h1>
+    <p class="reveal" style="color:var(--grey); max-width:520px; margin:16px auto 0;">From "Square One" to "Born Pink" — tap any release to see the tracklist and watch the official music videos.</p>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<section style="padding-top:20px;">
+  <div class="wrap">
+
+    <details class="album reveal">
+      <summary>
+        <div class="rank">01</div>
+        <div class="frame thumb">
+          <!-- ▼ PASTE COVER "Born Pink" DI SINI (1:1) -->
+          <img src="img/bornpink.jpeg" alt="Born Pink">
+          <div class="initial" style="font-size:1.4rem;"></div></div>
+        <div>
+          <div class="title">Born Pink</div>
+          <div class="type">Studio Album</div>
+        </div>
+        <div class="year">2022</div>
+        <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+      </summary>
+      <div class="tracklist">
+        <div class="track">
+          <div class="tname"><span class="lead">Title Track</span>Pink Venom</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Pink+Venom+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname"><span class="lead">Title Track</span>Shut Down</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Shut+Down+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Typa Girl</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Typa+Girl+audio">Listen ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Yeah Yeah Yeah</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Yeah+Yeah+Yeah+audio">Listen ↗</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="album reveal">
+      <summary>
+        <div class="rank">02</div>
+        <div class="frame thumb">
+          <!-- ▼ PASTE COVER "The Album" DI SINI (1:1) -->
+          <img src="img/thealbum.png" alt="The Album">
+          <div class="initial" style="font-size:1.4rem;"></div></div>
+        <div>
+          <div class="title">The Album</div>
+          <div class="type">Studio Album</div>
+        </div>
+        <div class="year">2020</div>
+        <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+      </summary>
+      <div class="tracklist">
+        <div class="track">
+          <div class="tname"><span class="lead">Title Track</span>How You Like That</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+How+You+Like+That+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname"><span class="lead">Title Track</span>Lovesick Girls</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Lovesick+Girls+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Ice Cream (with Selena Gomez)</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Selena+Gomez+Ice+Cream+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Bet You Wanna (feat. Cardi B)</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Bet+You+Wanna+Cardi+B+audio">Listen ↗</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="album reveal">
+      <summary>
+        <div class="rank">03</div>
+        <div class="frame thumb">
+          <!-- ▼ PASTE COVER "Kill This Love" DI SINI (1:1) -->
+          <img src="img/killthislove.png" alt="Kill This Love">
+          <div class="initial" style="font-size:1.4rem;"></div></div>
+        <div>
+          <div class="title">Kill This Love</div>
+          <div class="type">Mini Album</div>
+        </div>
+        <div class="year">2019</div>
+        <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+      </summary>
+      <div class="tracklist">
+        <div class="track">
+          <div class="tname"><span class="lead">Title Track</span>Kill This Love</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Kill+This+Love+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Don't Know What To Do</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Dont+Know+What+To+Do+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Kick It</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Kick+It+audio">Listen ↗</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="album reveal">
+      <summary>
+        <div class="rank">04</div>
+        <div class="frame thumb">
+          <!-- ▼ PASTE COVER "Square Up" DI SINI (1:1) -->
+          <img src="img/squareup.png" alt="Square Up">
+          <div class="initial" style="font-size:1.4rem;"></div></div>
+        <div>
+          <div class="title">Square Up</div>
+          <div class="type">Mini Album</div>
+        </div>
+        <div class="year">2018</div>
+        <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+      </summary>
+      <div class="tracklist">
+        <div class="track">
+          <div class="tname"><span class="lead">Title Track</span>DDU-DU DDU-DU</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+DDU-DU+DDU-DU+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Forever Young</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Forever+Young+official+MV">Watch MV ↗</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="album reveal">
+      <summary>
+        <div class="rank">05</div>
+        <div class="frame thumb">
+          <!-- ▼ PASTE COVER "Square One" DI SINI (1:1) -->
+          <img src="img/squareone.jpg" alt="Square One">
+          <div class="initial" style="font-size:1.4rem;"></div></div>
+        <div>
+          <div class="title">Square One</div>
+          <div class="type">Single Album</div>
+        </div>
+        <div class="year">2016</div>
+        <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+      </summary>
+      <div class="tracklist">
+        <div class="track">
+          <div class="tname"><span class="lead">Debut Track</span>Whistle</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Whistle+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname"><span class="lead">Debut Track</span>Boombayah</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Boombayah+official+MV">Watch MV ↗</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="album reveal">
+      <summary>
+        <div class="rank">06</div>
+        <div class="frame thumb">
+          <!-- ▼ PASTE COVER "Square Two" DI SINI (1:1) -->
+          <img src="img/squaretwo.jpg" alt="Square Two">
+          <div class="initial" style="font-size:1.4rem;"></div></div>
+        <div>
+          <div class="title">Square Two</div>
+          <div class="type">Single Album</div>
+        </div>
+        <div class="year">2016</div>
+        <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+      </summary>
+      <div class="tracklist">
+        <div class="track">
+          <div class="tname"><span class="lead">Title Track</span>Playing With Fire</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Playing+With+Fire+official+MV">Watch MV ↗</a>
+        </div>
+        <div class="track">
+          <div class="tname">Stay</div>
+          <a class="yt-link" target="_blank" href="https://www.youtube.com/results?search_query=BLACKPINK+Stay+official+MV">Watch MV ↗</a>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<hr class="hairline" style="margin-top:40px;">
+
+<!-- SOLO WORK -->
+<section>
+  <div class="wrap">
+    <div class="reveal" style="text-align:center; margin-bottom:44px;">
+      <span class="eyebrow">Beyond the Group</span>
+      <h2 class="serif" style="font-size:2.2rem; font-weight:500; margin-top:10px;">Solo Releases</h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:26px;">
+      <a class="reveal" target="_blank" href="https://www.youtube.com/results?search_query=JISOO+ME+official+MV" style="text-decoration:none;">
+        <div class="frame" style="aspect-ratio:1/1;">
+          <!-- ▼ PASTE COVER "Jisoo — ME" DI SINI (1:1) -->
+          <img src="img/me.jpg" alt="Jisoo — ME">
+          <div class="initial" style="font-size:2.2rem;"></div></div>
+        <div class="serif" style="margin-top:14px; font-size:1.1rem;">Jisoo — ME</div>
+        <div class="eyebrow" style="font-size:0.6rem;">2023 · Watch MV ↗</div>
+      </a>
+      <a class="reveal" target="_blank" href="https://www.youtube.com/results?search_query=JENNIE+SOLO+official+MV" style="text-decoration:none;">
+        <div class="frame" style="aspect-ratio:1/1;">
+          <!-- ▼ PASTE COVER "Jennie — SOLO" DI SINI (1:1) -->
+          <img src="img/solo.png" alt="Jennie — SOLO">
+          <div class="initial" style="font-size:2.2rem;"></div></div>
+        <div class="serif" style="margin-top:14px; font-size:1.1rem;">Jennie — SOLO</div>
+        <div class="eyebrow" style="font-size:0.6rem;">2018 · Watch MV ↗</div>
+      </a>
+      <a class="reveal" target="_blank" href="https://www.youtube.com/results?search_query=ROSE+On+The+Ground+official+MV" style="text-decoration:none;">
+        <div class="frame" style="aspect-ratio:1/1;">
+          <!-- ▼ PASTE COVER "Rosé — R" DI SINI (1:1) -->
+          <img src="img/r.png" alt="Rosé — R">
+          <div class="initial" style="font-size:2.2rem;"></div></div>
+        <div class="serif" style="margin-top:14px; font-size:1.1rem;">Rosé — R</div>
+        <div class="eyebrow" style="font-size:0.6rem;">2021 · Watch MV ↗</div>
+      </a>
+      <a class="reveal" target="_blank" href="https://www.youtube.com/results?search_query=LISA+LALISA+official+MV" style="text-decoration:none;">
+        <div class="frame" style="aspect-ratio:1/1;">
+          <!-- ▼ PASTE COVER "Lisa — LALISA" DI SINI (1:1) -->
+          <img src="img/lalisa.png" alt="Lisa — LALISA">
+          <div class="initial" style="font-size:2.2rem;"></div></div>
+        <div class="serif" style="margin-top:14px; font-size:1.1rem;">Lisa — LALISA</div>
+        <div class="eyebrow" style="font-size:0.6rem;">2021 · Watch MV ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;">BLACKPINK <span class="dot">HUB</span></div>
+        <p style="color:var(--grey); font-size:0.88rem; max-width:280px;">A fan-curated digital magazine exploring the members, music and moments of BLACKPINK.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="discography.html">Discography</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="magazine.html">Magazine</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hub</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="signin.html">Sign In</a></li>
+          <li><a href="index.html">Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/blackpinkofficial" target="_blank" rel="noopener">Instagram</a></li>
+<li><a href="https://www.youtube.com/@BLACKPINK" target="_blank" rel="noopener">YouTube</a></li>
+<li><a href="https://open.spotify.com/artist/41MozSoPIsD1dJM0CLPjZF" target="_blank" rel="noopener">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="hairline" style="margin-bottom:28px;">
+    <div class="footer-bottom">
+      <span>© 2026 BLACKPINK HUB — Fan-made project, not affiliated with YG Entertainment.</span>
+      <span>Explore the World of BLACKPINK</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="search-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

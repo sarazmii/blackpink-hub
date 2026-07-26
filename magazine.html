@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magazine — BLACKPINK HUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .filter-bar{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+    margin-bottom:50px;
+  }
+  .filter-bar button{
+    font-family:var(--sans); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+    background:none; border:1px solid var(--line); padding:9px 18px; cursor:pointer;
+    transition:all .3s ease;
+  }
+  .filter-bar button.active, .filter-bar button:hover{
+    border-color:var(--noir); background:var(--noir); color:var(--white);
+  }
+
+  .mag-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:26px;
+  }
+  .mag-grid .mag-card:first-child{
+    grid-row:span 2;
+  }
+  .mag-grid .mag-card:first-child .frame{ aspect-ratio:1/1.05; }
+  .mag-card{ cursor:pointer; }
+  .mag-card .frame{ aspect-ratio:4/5; position:relative; }
+  .mag-card .frame:hover{ opacity:0.9; }
+  .mag-card .meta-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:16px;
+  }
+  .mag-card .rtime{ font-size:0.68rem; color:var(--grey); letter-spacing:0.06em; }
+  .mag-card h3{ margin:10px 0 8px; font-weight:500; line-height:1.25; }
+  .mag-card p{ color:var(--grey); font-size:0.88rem; line-height:1.6; }
+  .mag-card .fav-btn-mini{
+    position:absolute; top:14px; left:14px;
+    width:30px; height:30px; border-radius:50%;
+    background:rgba(255,255,255,0.9);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; z-index:2;
+    transition:transform .2s ease;
+  }
+  .fav-btn-mini:hover{ transform:scale(1.08); }
+  .fav-btn-mini svg{ width:13px; height:13px; stroke:var(--rose-deep); fill:none; }
+  .fav-btn-mini.active svg{ fill:var(--rose-deep); }
+
+  @media (max-width:900px){
+    .mag-grid{ grid-template-columns:1fr 1fr; }
+    .mag-grid .mag-card:first-child{ grid-row:auto; grid-column:span 2; }
+  }
+  @media (max-width:600px){
+    .mag-grid{ grid-template-columns:1fr; }
+    .mag-grid .mag-card:first-child{ grid-column:auto; }
+  }
+
+  /* Reading overlay */
+  .reader{
+    position:fixed; inset:0; z-index:200;
+    background:var(--paper);
+    opacity:0; pointer-events:none; transform:translateY(24px);
+    transition:opacity .4s ease, transform .4s ease;
+    overflow-y:auto;
+  }
+  .reader.open{ opacity:1; pointer-events:auto; transform:translateY(0); }
+  .reader-bar{
+    position:sticky; top:0; z-index:2;
+    background:rgba(253,251,251,0.9); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .reader-close{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    cursor:pointer;
+  }
+  .reader-close svg{ width:14px; height:14px; stroke:var(--noir); }
+  .reader-actions{ display:flex; align-items:center; gap:14px; }
+  .reader-save{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--noir); padding:9px 16px;
+    font-family:var(--sans); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+    cursor:pointer; background:none; transition:background .3s ease, color .3s ease;
+  }
+  .reader-save:hover{ background:var(--noir); color:var(--white); }
+  .reader-save.active{ background:var(--rose-deep); border-color:var(--rose-deep); color:var(--white); }
+  .reader-save svg{ width:13px; height:13px; }
+  .reader-hero{ max-width:760px; margin:0 auto; padding:60px 32px 0; }
+  .reader-hero .frame{ aspect-ratio:16/8; margin-bottom:40px; }
+  .reader-body{ max-width:680px; margin:0 auto; padding:0 32px 100px; }
+  .reader-body p{ color:var(--noir-soft); line-height:1.9; margin-bottom:24px; font-size:1.02rem; }
+  .reader-body h1{ font-size:clamp(1.9rem,4vw,2.8rem); font-weight:500; margin-bottom:18px; line-height:1.2; }
+  @media (max-width:720px){
+    .reader-bar{ padding:16px 20px; }
+    .reader-hero, .reader-body{ padding-left:20px; padding-right:20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">BLACKPINK <span class="dot">HUB</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="members.html">Members</a></li>
+      <li><a href="discography.html">Discography</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="magazine.html" class="active">Magazine</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="signin-mobile-link"><a href="signin.html">Sign In</a></li>
+    </ul>
+    <div style="display:flex;align-items:center; gap:16px;">
+      <a href="signin.html" class="btn-line nav-signin" style="font-size:0.72rem;">Sign In</a>
+      <div class="nav-search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="1.5"/><line x1="21" y1="21" x2="16.6" y2="16.6" stroke-width="1.5"/></svg>
+      </div>
+      <div class="nav-toggle"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<section style="padding:80px 0 40px; text-align:center;">
+  <div class="wrap">
+    <span class="eyebrow reveal">The Hub, In Print</span>
+    <h1 class="serif reveal" style="font-size:clamp(2.2rem,5vw,3.4rem); font-weight:500; margin-top:14px;">Magazine</h1>
+    <p class="reveal" style="color:var(--grey); max-width:520px; margin:16px auto 0;">Essays, notes and reflections on the music, the style and the story — written slowly, read the same way.</p>
+  </div>
+</section>
+
+<section style="padding-top:20px;">
+  <div class="wrap">
+
+    <div class="filter-bar reveal">
+      <button class="active">All</button>
+      <button>Discography</button>
+      <button>Style</button>
+      <button>Tour</button>
+      <button>Solo</button>
+    </div>
+
+    <div class="mag-grid" id="magGrid">
+
+      <article class="mag-card reveal" data-index="0" data-cat="Discography" data-init="01" data-rtime="6 min read" data-hero-img="img/bornpink2.jpeg"
+        data-title="Born Pink — The Album That Redefined The Sound"
+        data-excerpt="A look back at the record and the era it built."
+        data-body="Every group has an album that marks a turn — not necessarily the biggest, but the one after which everything sounds slightly different. For BLACKPINK, that record arrived a few years into their career, once the group had already proven itself commercially and had nothing left to establish except its own instincts.|||What stands out on replay isn't any single hook but the confidence in the sequencing — a willingness to let harder, more aggressive production sit right next to something softer and more melodic, and to trust the listener to follow. That contrast, rather than any one song, is what gives the record its identity.|||It's also an album that rewards listening as a whole rather than as a playlist of singles. The transitions between tracks do real work, easing the ear from tension into release and back again. Years on, it still reads less like a collection of hits and more like a considered, front-to-back statement — the sound of a group writing its own rulebook rather than following one.">
+        <div class="frame"><div class="corner tl"></div><div class="corner br"></div>
+          <!-- ▼ PASTE GAMBAR ARTIKEL "Born Pink — The Album That Redefined The Sound" DI SINI (4:5) -->
+          <img src="img/bornpink1.jpg" alt="Born Pink — The Album That Redefined The Sound">
+          <div class="fav-btn-mini"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg></div>
+        </div>
+        <span class="tag-pill">Discography</span>
+        <div class="meta-row"><span class="rtime">6 min read</span></div>
+        <h3 class="serif" style="font-size:1.7rem;">Born Pink — The Album That Redefined The Sound</h3>
+        <p>A look back at the record and the era it built.</p>
+      </article>
+
+      <article class="mag-card reveal" data-index="1" data-cat="Style" data-init="02" data-rtime="4 min read" data-hero-img="img/banner.jpg"
+        data-title="On Stage, Off Stage: The Fashion Notebook"
+        data-excerpt="Signature looks, decoded."
+        data-body="There are two distinct wardrobes at play in any BLACKPINK era — the stage looks, built for movement and distance, and the off-duty styling, built for stillness and close-up detail. Reading them side by side tells you almost as much about the group's identity as the music does.|||The stage pieces lean structural: sharp tailoring, strong silhouettes, high-contrast colour blocking that survives the distance of an arena. It's clothing designed to be legible from the back row. The off-stage looks do the opposite — softer fabrics, more restrained palettes, pieces built to be photographed up close rather than seen from far away.|||What ties them together is a shared instinct for restraint. Even in the most maximalist stage outfits, there's usually one focal point rather than several competing for attention — a single statement, styled with everything else kept deliberately quiet around it. It's the same editorial logic this site tries to borrow: one accent, not ten.">
+        <div class="frame"><div class="corner tl"></div><div class="corner br"></div>
+          <!-- ▼ PASTE GAMBAR ARTIKEL "On Stage, Off Stage: The Fashion Notebook" DI SINI (4:5) -->
+          <img src="img/fashion.jpg" alt="On Stage, Off Stage: The Fashion Notebook">
+          <div class="initial" style="font-size:3rem;"></div>
+          <div class="fav-btn-mini"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg></div>
+        </div>
+        <span class="tag-pill">Style</span>
+        <div class="meta-row"><span class="rtime">4 min read</span></div>
+        <h3 class="serif" style="font-size:1.3rem;">On Stage, Off Stage: The Fashion Notebook</h3>
+        <p>Signature looks, decoded.</p>
+      </article>
+
+      <article class="mag-card reveal" data-index="2" data-cat="Tour" data-init="03" data-rtime="7 min read" data-hero-img="img/tour3.jpg"
+        data-title="Inside The World Tour Production"
+        data-excerpt="The staging, the setlist, the scale."
+        data-body="A world tour is, among other things, a logistics problem disguised as a show. Staging, lighting rigs and video walls all have to be built, struck and rebuilt across dozens of cities, in venues that rarely share the same dimensions or technical specifications twice.|||What's easy to miss from the audience is how much of the show's emotional pacing is engineered well before anyone steps on stage. Setlists on a tour of this scale aren't just a sequence of songs — they're a curve, alternating high-energy numbers with slower segments so that neither the performers nor the crowd stay at the same intensity for two hours straight.|||The staging itself tends to favour flexibility over spectacle for its own sake — modular platforms, moving set pieces, lighting design that can be scaled up or down depending on the venue. It's a reminder that the biggest shows are rarely the most complicated in a single moment; they're the ones that have solved, quietly, how to repeat something complicated forty nights in a row without it ever looking rehearsed.">
+        <div class="frame"><div class="corner tl"></div><div class="corner br"></div>
+          <!-- ▼ PASTE GAMBAR ARTIKEL "Inside The World Tour Production" DI SINI (4:5) -->
+          <img src="img/tour4.jpg" alt="Inside The World Tour Production">
+          <div class="initial" style="font-size:3rem;"></div>
+          <div class="fav-btn-mini"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg></div>
+        </div>
+        <span class="tag-pill">Tour</span>
+        <div class="meta-row"><span class="rtime">7 min read</span></div>
+        <h3 class="serif" style="font-size:1.3rem;">Inside The World Tour Production</h3>
+        <p>The staging, the setlist, the scale.</p>
+      </article>
+
+      <article class="mag-card reveal" data-index="3" data-cat="Solo" data-init="04" data-rtime="5 min read" data-hero-img="img/banner2.jpg"
+        data-title="Four Solo Journeys, One Shared Story"
+        data-excerpt="How individual releases sharpen the group's identity rather than dilute it."
+        data-body="It would be easy to assume that solo activity pulls a group apart — four separate artistic directions competing with a shared one. In practice, the opposite tends to happen. Each member's solo work operates like a magnifying glass, taking one facet of the group's sound or image and pushing it further than the group format usually allows.|||A rap-forward solo release sharpens the group's edge in a way a group track rarely can, since it doesn't need to leave room for three other voices. A vocal-led solo ballad slows things down and lingers in a register the group's uptempo singles skip past. Heard individually, these releases look like detours. Heard against the group's catalogue, they look more like footnotes that explain the main text.|||The audience for solo work also isn't entirely separate from the group's audience — it overlaps and expands it, pulling in listeners who connect first with one artist's individual style before following that thread back to the group. Four solo journeys, in other words, don't compete with one shared story. They keep adding chapters to it.">
+        <div class="frame"><div class="corner tl"></div><div class="corner br"></div>
+          <!-- ▼ PASTE GAMBAR ARTIKEL "Four Solo Journeys, One Shared Story" DI SINI (4:5) -->
+          <img src="img/solo1.jpg" alt="Four Solo Journeys, One Shared Story">
+          <div class="initial" style="font-size:3rem;"></div>
+          <div class="fav-btn-mini"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg></div>
+        </div>
+        <span class="tag-pill">Solo</span>
+        <div class="meta-row"><span class="rtime">5 min read</span></div>
+        <h3 class="serif" style="font-size:1.3rem;">Four Solo Journeys, One Shared Story</h3>
+        <p>How individual releases sharpen the group's identity.</p>
+      </article>
+
+      <article class="mag-card reveal" data-index="4" data-cat="Tour" data-init="05" data-rtime="5 min read" data-hero-img="img/stage3.jpg"
+        data-title="The Evolution Of A Global Stage Show"
+        data-excerpt="Tracing how the live show has changed, era to era."
+        data-body="Compare footage from an early showcase stage to a recent stadium set and the difference isn't really about budget — it's about trust. Early performances tend to lean on tight, precise choreography because it's the most reliable way to hold a crowd's attention when the visual production around it is still modest.|||As the scale grew, the choreography didn't disappear, but it started sharing space with staging elements that do some of that attention-holding work instead — pyrotechnics, elaborate lighting cues, moving platforms. The performers could afford to let a number breathe a little more, because the show around them was carrying more of the weight.|||What hasn't changed is the underlying pacing logic — build, release, build again — just executed at a much larger scale. It's a useful reminder that a live show evolving doesn't necessarily mean becoming more complicated everywhere at once. Usually it means learning which moments can finally be simplified, because everything else around them has grown up to support that simplicity.">
+        <div class="frame"><div class="corner tl"></div><div class="corner br"></div>
+          <!-- ▼ PASTE GAMBAR ARTIKEL "The Evolution Of A Global Stage Show" DI SINI (4:5) -->
+          <img src="img/concert5.jpg" alt="The Evolution Of A Global Stage Show">
+          <div class="initial" style="font-size:3rem;"></div>
+          <div class="fav-btn-mini"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg></div>
+        </div>
+        <span class="tag-pill">Tour</span>
+        <div class="meta-row"><span class="rtime">5 min read</span></div>
+        <h3 class="serif" style="font-size:1.3rem;">The Evolution Of A Global Stage Show</h3>
+        <p>Tracing how the live show has changed, era to era.</p>
+      </article>
+
+      <article class="mag-card reveal" data-index="5" data-cat="Style" data-init="06" data-rtime="4 min read" data-hero-img="img/visual.png"
+        data-title="Deconstructing The Group's Visual Identity"
+        data-excerpt="Colour, contrast and the logic behind the look."
+        data-body="A group's visual identity is usually easiest to describe by its colour, but the more interesting story is in the contrast around it. Built on a foundation of black, white and one accent tone, the palette works precisely because it refuses to compete with itself — everything that isn't the accent colour exists to make it stand out harder.|||This kind of restraint shows up structurally too — in set design, in typography on album covers, in the negative space left around a group photo. Minimalism, done well, isn't about having less; it's about making sure everything that remains is doing real work.|||It's the same principle this site tries to borrow in its own design: monochrome as the resting state, colour as the exception rather than the rule. A visual identity built this way ages well, because it was never dependent on a single trend to feel current in the first place — just on knowing exactly where to place the one thing that's allowed to stand out.">
+        <div class="frame"><div class="corner tl"></div><div class="corner br"></div>
+          <!-- ▼ PASTE GAMBAR ARTIKEL "Deconstructing The Group's Visual Identity" DI SINI (4:5) -->
+          <img src="img/visual4.jpg" alt="Deconstructing The Group's Visual Identity">
+          <div class="initial" style="font-size:3rem;"></div>
+          <div class="fav-btn-mini"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg></div>
+        </div>
+        <span class="tag-pill">Style</span>
+        <div class="meta-row"><span class="rtime">4 min read</span></div>
+        <h3 class="serif" style="font-size:1.3rem;">Deconstructing The Group's Visual Identity</h3>
+        <p>Colour, contrast and the logic behind the look.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- READER OVERLAY -->
+<div class="reader" id="reader">
+  <div class="reader-bar">
+    <div class="reader-close" id="readerClose">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Magazine
+    </div>
+    <div class="reader-actions">
+      <button class="reader-save" id="readerSave">
+        <svg viewBox="0 0 24 24" stroke-width="1.6" fill="none"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4c2-.3 3.9.7 6.4 3 2.5-2.3 4.4-3.3 6.4-3C21.9 4.5 23.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+        <span id="readerSaveLabel">Save Article</span>
+      </button>
+    </div>
+  </div>
+  <div class="reader-hero">
+    <span class="eyebrow" id="readerCat">Discography</span>
+    <div class="frame" style="margin-top:16px;">
+      <div class="corner tl"></div><div class="corner br"></div>
+      <div class="initial" id="readerInitial" style="font-size:5rem;">01</div>
+      <img id="readerHeroImg" style="display:none;" alt="">
+    </div>
+  </div>
+  <div class="reader-body">
+    <h1 class="serif" id="readerTitle">Title</h1>
+    <p style="color:var(--rose-deep); font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:34px;" id="readerRtime">6 min read</p>
+    <div id="readerParagraphs"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;">BLACKPINK <span class="dot">HUB</span></div>
+        <p style="color:var(--grey); font-size:0.88rem; max-width:280px;">A fan-curated digital magazine exploring the members, music and moments of BLACKPINK.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="members.html">Members</a></li>
+          <li><a href="discography.html">Discography</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="magazine.html">Magazine</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hub</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="signin.html">Sign In</a></li>
+          <li><a href="index.html">Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/blackpinkofficial" target="_blank" rel="noopener">Instagram</a></li>
+<li><a href="https://www.youtube.com/@BLACKPINK" target="_blank" rel="noopener">YouTube</a></li>
+<li><a href="https://open.spotify.com/artist/41MozSoPIsD1dJM0CLPjZF" target="_blank" rel="noopener">Spotify</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="hairline" style="margin-bottom:28px;">
+    <div class="footer-bottom">
+      <span>© 2026 BLACKPINK HUB — Fan-made project, not affiliated with YG Entertainment.</span>
+      <span>Explore the World of BLACKPINK</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth.js"></script>
+<script src="search-data.js"></script>
+<script src="script.js"></script>
+<script>
+  // Filter bar
+  document.querySelectorAll('.filter-bar button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-bar button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.textContent.trim();
+      document.querySelectorAll('.mag-card').forEach(item=>{
+        item.style.display = (cat === 'All' || item.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  // Reader overlay
+  const cards = Array.from(document.querySelectorAll('.mag-card'));
+  const reader = document.getElementById('reader');
+  let currentArticle = null;
+
+  function articleMeta(card){
+    return { title: card.dataset.title, cat: card.dataset.cat, type: 'article' };
+  }
+
+  function openArticle(card){
+    currentArticle = card;
+    document.getElementById('readerCat').textContent = card.dataset.cat;
+    document.getElementById('readerInitial').textContent = card.dataset.init;
+
+    // Reader hero image is its own separate slot (data-hero-img) — independent from the card thumbnail
+    const heroImg = document.getElementById('readerHeroImg');
+    const readerInitial = document.getElementById('readerInitial');
+    const heroSrc = card.dataset.heroImg && card.dataset.heroImg.trim();
+    if (heroSrc) {
+      heroImg.src = heroSrc;
+      heroImg.alt = card.dataset.title;
+      heroImg.style.display = '';
+      readerInitial.style.display = 'none';
+    } else {
+      heroImg.style.display = 'none';
+      readerInitial.style.display = '';
+    }
+
+    document.getElementById('readerTitle').textContent = card.dataset.title;
+    document.getElementById('readerRtime').textContent = card.dataset.rtime;
+    const paras = card.dataset.body.split('|||');
+    document.getElementById('readerParagraphs').innerHTML = paras.map(p => `<p>${p}</p>`).join('');
+    const isActive = card.querySelector('.fav-btn-mini')?.classList.contains('active');
+    const saveBtn = document.getElementById('readerSave');
+    saveBtn.classList.toggle('active', !!isActive);
+    document.getElementById('readerSaveLabel').textContent = isActive ? 'Saved' : 'Save Article';
+    reader.classList.add('open');
+    reader.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    history.pushState({ reader: true }, '', '#' + card.dataset.index);
+  }
+  function closeArticle(){
+    reader.classList.remove('open');
+    document.body.style.overflow = '';
+    if (location.hash) history.pushState({}, '', location.pathname);
+  }
+
+  cards.forEach(card => card.addEventListener('click', (e) => {
+    if (e.target.closest('.fav-btn-mini')) return;
+    openArticle(card);
+  }));
+  document.getElementById('readerClose').addEventListener('click', closeArticle);
+  window.addEventListener('popstate', () => { if (reader.classList.contains('open')) closeArticle(); });
+
+  // Favourites — mini card heart + reader save button
+  cards.forEach(card => {
+    const btn = card.querySelector('.fav-btn-mini');
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const id = 'article-' + card.dataset.index;
+      const isFav = await bpToggleFavourite(id, articleMeta(card));
+      if (isFav === null) return;
+      btn.classList.toggle('active', isFav);
+      if (currentArticle === card) {
+        document.getElementById('readerSave').classList.toggle('active', isFav);
+        document.getElementById('readerSaveLabel').textContent = isFav ? 'Saved' : 'Save Article';
+      }
+    });
+  });
+  document.getElementById('readerSave').addEventListener('click', async () => {
+    if (!currentArticle) return;
+    const id = 'article-' + currentArticle.dataset.index;
+    const isFav = await bpToggleFavourite(id, articleMeta(currentArticle));
+    if (isFav === null) return;
+    document.getElementById('readerSave').classList.toggle('active', isFav);
+    document.getElementById('readerSaveLabel').textContent = isFav ? 'Saved' : 'Save Article';
+    const cardBtn = currentArticle.querySelector('.fav-btn-mini');
+    if (cardBtn) cardBtn.classList.toggle('active', isFav);
+  });
+
+  async function refreshArticleFavs(){
+    if (!window.bpCurrentUser) {
+      document.querySelectorAll('.fav-btn-mini').forEach(b => b.classList.remove('active'));
+      return;
+    }
+    const favs = await bpGetAllFavourites();
+    const favIds = new Set(favs.map(f => f.id));
+    cards.forEach((card, i) => {
+      const el = card.querySelector('.fav-btn-mini');
+      if (el) el.classList.toggle('active', favIds.has('article-' + i));
+    });
+  }
+  document.addEventListener('bp-auth-changed', refreshArticleFavs);
+  refreshArticleFavs();
+
+  // Open directly from a #index hash (e.g. linked from index.html)
+  if (location.hash) {
+    const i = parseInt(location.hash.slice(1), 10);
+    if (!isNaN(i) && cards[i]) openArticle(cards[i]);
+  }
+</script>
+</body>
+</html>
